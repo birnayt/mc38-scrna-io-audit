@@ -1,0 +1,48 @@
+{
+  "census_total_cohorts": 40,
+  "census_stream_ok": 36,
+  "census_stream_errors": 4,
+  "census_called_10x_total": 18,
+  "census_called_official_bulk_mc38id": 2,
+  "census_counts_10x": {
+    "host_only_or_low_tumor": 18,
+    "MC38-B": 9,
+    "MC38-A": 7,
+    "stream_error": 4,
+    "MC38-C": 2
+  },
+  "harmonized_gsms": 29,
+  "harmonized_gses": 18,
+  "baseline_gsms": 25,
+  "baseline_gses": 17,
+  "total_qc_cells": 343679,
+  "total_immune_cells": 229007,
+  "total_malignant_cells": 107359,
+  "total_cycling_malignant_cells": 77357,
+  "coupling_mal_tam_ifn": {
+    "n": 16,
+    "pearson_r": 0.9067,
+    "pearson_p": 1.281e-06,
+    "spearman_rho": 0.9118,
+    "spearman_p": 8.819e-07
+  },
+  "coupling_mal_cd8_ifn": {
+    "n": 16,
+    "pearson_r": 0.7101,
+    "pearson_p": 0.0020542,
+    "spearman_rho": 0.6706,
+    "spearman_p": 0.0044672
+  },
+  "coupling_mal_ifn_vs_tam_cxcl10": {
+    "pearson_r": 0.8679,
+    "pearson_p": 1.3211e-05
+  },
+  "coupling_mal_ifn_vs_tam_spp1": {
+    "pearson_r": -0.5733,
+    "pearson_p": 0.020264
+  },
+  "coupling_mal_ifn_vs_tam_arg1": {
+    "pearson_r": -0.5222,
+    "pearson_p": 0.037991
+  }
+}

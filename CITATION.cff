@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this single-cell MC38 lineage audit or its derived tables, please cite this repository and gustavolac/mc38id."
+title: "Hidden Tumor Lineage Heterogeneity Reshapes Host Macrophage Polarization and Interferon Tone Across Public MC38 Single-Cell Immunotherapy Cohorts"
+type: software
+authors:
+  - family-names: Rodrigues
+    given-names: Lucas Farias
+    orcid: "https://orcid.org/0009-0006-5816-4771"
+    email: research@birnayt.com
+version: "1.0.0"
+date-released: "2026-12-23"
+url: "https://github.com/birnayt/mc38-scrna-io-audit"
+repository-code: "https://github.com/birnayt/mc38-scrna-io-audit"
+license: MIT
+keywords:
+  - MC38
+  - single-cell RNA-seq
+  - immuno-oncology
+  - tumor microenvironment
+  - tumor-associated macrophages
+  - cell line authentication
+  - mc38id
+  - Spp1
+  - Arg1
+  - interferon
