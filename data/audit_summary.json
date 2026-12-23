@@ -44,5 +44,180 @@
   "coupling_mal_ifn_vs_tam_arg1": {
     "pearson_r": -0.5222,
     "pearson_p": 0.037991
+  },
+  "version": "1.1.0",
+  "heldout_validation": {
+    "total_runs": 29,
+    "armA_unseen_mc38_total": 14,
+    "armA_unseen_mc38_stream_ok": 13,
+    "armA_called_10x": 7,
+    "armA_called_bulk_mc38id": 1,
+    "armA_counts": {
+      "host_only_or_low_tumor": 6,
+      "MC38-A": 4,
+      "MC38-B": 3,
+      "stream_error": 1
+    },
+    "armB_replicates_total": 9,
+    "armB_replicates_concordant_10x": 9,
+    "armB_replicates_missed_by_bulk": 4,
+    "armC_neg_controls_total": 6,
+    "armC_false_positive_mc38": 0,
+    "armC_ct26_correctly_called": 2,
+    "heldout_tme_studies": 6,
+    "heldout_tme_gsms": 8,
+    "heldout_tme_qc_cells": 66937,
+    "heldout_tme_direction_concordant": "9/9",
+    "heldout_tme_zero_overlap_markers": "7/9 (Mmp2, Isg15, Ifit1, mal_IFN, Arg1, Spp1, Fn1; exact MWU p=0.100)"
+  },
+  "combined_24_studies": {
+    "total_gsms": 37,
+    "total_gses": 24,
+    "baseline_gses": 23,
+    "total_qc_cells": 410616,
+    "total_immune_cells": 263926,
+    "total_malignant_cells": 138169,
+    "total_cycling_malignant_cells": 99683,
+    "coupling_mal_tam_ifn_22": {
+      "n": 22,
+      "pearson_r": 0.8776,
+      "pearson_p": 8.167e-08,
+      "spearman_rho": 0.904,
+      "spearman_p": 8.026e-09
+    },
+    "key_combined_stats": [
+      {
+        "compartment": "Malignant (cycling)",
+        "feature": "malCyc_gene_Mmp2",
+        "n_A": 9,
+        "n_B": 11,
+        "mean_A": 0.217,
+        "mean_B": 1.1798,
+        "diff_B_minus_A": 0.9629,
+        "cliffs_d": 1.0,
+        "auroc": 1.0,
+        "mwu_p": 0.00019709
+      },
+      {
+        "compartment": "Malignant (cycling)",
+        "feature": "malCyc_gene_Isg15",
+        "n_A": 9,
+        "n_B": 11,
+        "mean_A": 1.2247,
+        "mean_B": 0.3063,
+        "diff_B_minus_A": -0.9184,
+        "cliffs_d": -0.9798,
+        "auroc": 0.0101,
+        "mwu_p": 0.00026559
+      },
+      {
+        "compartment": "Malignant (cycling)",
+        "feature": "malCyc_gene_Ifit1",
+        "n_A": 9,
+        "n_B": 11,
+        "mean_A": 0.3233,
+        "mean_B": 0.0715,
+        "diff_B_minus_A": -0.2517,
+        "cliffs_d": -0.9798,
+        "auroc": 0.0101,
+        "mwu_p": 0.00026559
+      },
+      {
+        "compartment": "Malignant (cycling)",
+        "feature": "malCyc_mod_IFN_ISG_ViralMimicry",
+        "n_A": 9,
+        "n_B": 11,
+        "mean_A": 0.6049,
+        "mean_B": 0.2477,
+        "diff_B_minus_A": -0.3572,
+        "cliffs_d": -0.8586,
+        "auroc": 0.0707,
+        "mwu_p": 0.0014183
+      },
+      {
+        "compartment": "Malignant (cycling)",
+        "feature": "malCyc_mod_Mesenchymal_Sarcoma",
+        "n_A": 9,
+        "n_B": 11,
+        "mean_A": 0.8475,
+        "mean_B": 1.1157,
+        "diff_B_minus_A": 0.2682,
+        "cliffs_d": 0.697,
+        "auroc": 0.8485,
+        "mwu_p": 0.0097915
+      },
+      {
+        "compartment": "Host TAM_Mono",
+        "feature": "tam_gene_Arg1",
+        "n_A": 9,
+        "n_B": 12,
+        "mean_A": 0.3798,
+        "mean_B": 1.5736,
+        "diff_B_minus_A": 1.1938,
+        "cliffs_d": 1.0,
+        "auroc": 1.0,
+        "mwu_p": 0.00014349
+      },
+      {
+        "compartment": "Host TAM_Mono",
+        "feature": "tam_gene_Spp1",
+        "n_A": 9,
+        "n_B": 12,
+        "mean_A": 0.7304,
+        "mean_B": 1.7377,
+        "diff_B_minus_A": 1.0074,
+        "cliffs_d": 0.9259,
+        "auroc": 0.963,
+        "mwu_p": 0.00043512
+      },
+      {
+        "compartment": "Host TAM_Mono",
+        "feature": "tam_gene_Fn1",
+        "n_A": 9,
+        "n_B": 12,
+        "mean_A": 0.7613,
+        "mean_B": 1.9418,
+        "diff_B_minus_A": 1.1805,
+        "cliffs_d": 0.9444,
+        "auroc": 0.9722,
+        "mwu_p": 0.0003321
+      },
+      {
+        "compartment": "Host TAM_Mono",
+        "feature": "tam_gene_Vim",
+        "n_A": 9,
+        "n_B": 12,
+        "mean_A": 2.2994,
+        "mean_B": 3.3074,
+        "diff_B_minus_A": 1.008,
+        "cliffs_d": 1.0,
+        "auroc": 1.0,
+        "mwu_p": 0.00014349
+      },
+      {
+        "compartment": "Host TAM_Mono",
+        "feature": "tam_gene_Cxcl10",
+        "n_A": 9,
+        "n_B": 12,
+        "mean_A": 1.3279,
+        "mean_B": 0.5809,
+        "diff_B_minus_A": -0.7469,
+        "cliffs_d": -0.8519,
+        "auroc": 0.0741,
+        "mwu_p": 0.0012226
+      },
+      {
+        "compartment": "Host TAM_Mono",
+        "feature": "tam_mod_IFN_ISG_ViralMimicry",
+        "n_A": 9,
+        "n_B": 12,
+        "mean_A": 0.7377,
+        "mean_B": 0.366,
+        "diff_B_minus_A": -0.3717,
+        "cliffs_d": -0.7593,
+        "auroc": 0.1204,
+        "mwu_p": 0.0039994
+      }
+    ]
   }
 }

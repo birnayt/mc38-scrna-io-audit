@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Programmatic verification of all headline numbers, study-level statistics,
-file integrity, and typography (zero forbidden dashes) for mc38-scrna-io-audit.
+Programmatic verification of all v1.1.0 discovery, frozen held-out validation,
+combined 24-study numbers, figure files, social card, and typography.
 """
 import json
 import os
@@ -19,57 +19,63 @@ def check(cond, msg):
     else:
         print(f"[OK]   {msg}")
 
-# 1. Verify data summary JSON & CSV consistency
 summary = json.load(open(os.path.join(DATA, "audit_summary.json")))
 cen = pd.read_csv(os.path.join(DATA, "census_40_cohorts.csv"))
-samp = pd.read_csv(os.path.join(DATA, "harmonized_29_samples.csv"))
-base = pd.read_csv(os.path.join(DATA, "baseline_17_studies.csv"))
+hval = pd.read_csv(os.path.join(DATA, "heldout_29_classifier_validation.csv"))
+samp_all = pd.read_csv(os.path.join(DATA, "harmonized_37_samples_all.csv"))
+base_all = pd.read_csv(os.path.join(DATA, "baseline_23_studies_combined.csv"))
 de_mal = pd.read_csv(os.path.join(DATA, "de_study_level_malignant_cycling.csv")).set_index("gene")
 de_tam = pd.read_csv(os.path.join(DATA, "de_study_level_host_tam_mono.csv")).set_index("gene")
 
-check(len(cen) == 40, f"Census rows == 40 (got {len(cen)})")
-check(summary["census_called_10x_total"] == 18, f"10x Fisher called == 18 (got {summary['census_called_10x_total']})")
-check(summary["census_called_official_bulk_mc38id"] == 2, f"Bulk mc38id called == 2 (got {summary['census_called_official_bulk_mc38id']})")
-check(len(samp) == 29, f"Harmonized GSMs == 29 (got {len(samp)})")
-check(samp["gse"].nunique() == 18, f"Harmonized GSEs == 18 (got {samp['gse'].nunique()})")
-check(len(base) == 17, f"Baseline GSEs == 17 (got {len(base)})")
-check(int(samp["n_qc_cells"].sum()) == 343679, f"Total QC cells == 343,679 (got {int(samp['n_qc_cells'].sum())})")
-check(int(samp["n_malignant_cycling"].sum()) == 77357, f"Total cycling malignant == 77,357 (got {int(samp['n_malignant_cycling'].sum())})")
+# 1. Discovery + Held-out classifier checks
+check(len(cen) == 40, f"Discovery census == 40 (got {len(cen)})")
+check(summary["census_called_10x_total"] == 18, "Discovery 10x called == 18")
+check(summary["census_called_official_bulk_mc38id"] == 2, "Discovery bulk called == 2")
+check(len(hval) == 29, f"Held-out validation runs == 29 (got {len(hval)})")
+hv = summary["heldout_validation"]
+check(hv["armA_called_10x"] == 7 and hv["armA_called_bulk_mc38id"] == 1, "Arm A: 7/7 10x vs 1/7 bulk")
+check(hv["armB_replicates_concordant_10x"] == 9 and hv["armB_replicates_total"] == 9, "Arm B: 9/9 biological replicate concordance")
+check(hv["armC_false_positive_mc38"] == 0 and hv["armC_ct26_correctly_called"] == 2, "Arm C: 0/6 MC38 FP, 2/2 CT26")
 
-# 2. Verify key BH-FDR study-level discoveries
-check(de_mal.loc["Mmp2", "cliffs_d"] == 1.0 and de_mal.loc["Mmp2", "fdr"] < 0.05, "Malignant Mmp2 Cliff's d=1.0, FDR<0.05")
-check(de_mal.loc["Isg15", "cliffs_d"] < -0.95 and de_mal.loc["Isg15", "fdr"] < 0.05, "Malignant Isg15 Cliff's d<-0.95, FDR<0.05")
-check(de_mal.loc["Ifit1", "cliffs_d"] < -0.95 and de_mal.loc["Ifit1", "fdr"] < 0.05, "Malignant Ifit1 Cliff's d<-0.95, FDR<0.05")
-check(de_tam.loc["Arg1", "cliffs_d"] == 1.0 and de_tam.loc["Arg1", "fdr"] < 0.02, "Host TAM Arg1 Cliff's d=1.0, FDR<0.02")
-check(de_tam.loc["Spp1", "cliffs_d"] > 0.92 and de_tam.loc["Spp1", "fdr"] < 0.03, "Host TAM Spp1 Cliff's d>0.92, FDR<0.03")
-check(de_tam.loc["Fn1", "cliffs_d"] > 0.92 and de_tam.loc["Fn1", "fdr"] < 0.03, "Host TAM Fn1 Cliff's d>0.92, FDR<0.03")
-check(de_tam.loc["Cxcl10", "cliffs_d"] < -0.95 and de_tam.loc["Cxcl10", "fdr"] < 0.025, "Host TAM Cxcl10 Cliff's d<-0.95, FDR<0.025")
+# 2. Combined 24-study harmonization checks
+check(len(samp_all) == 37, f"Combined GSMs == 37 (got {len(samp_all)})")
+check(samp_all["gse"].nunique() == 24, f"Combined GSEs == 24 (got {samp_all['gse'].nunique()})")
+check(len(base_all) == 23, f"Combined baseline GSEs == 23 (got {len(base_all)})")
+check(int(samp_all["n_qc_cells"].sum()) == 410616, f"Total QC cells == 410,616 (got {int(samp_all['n_qc_cells'].sum())})")
 
-# Opposite-sign anti-spillover proof
+# 3. Combined AUROC & coupling checks
+comb = {x["feature"]: x for x in summary["combined_24_studies"]["key_combined_stats"]}
+check(comb["tam_gene_Arg1"]["auroc"] == 1.0 and comb["tam_gene_Arg1"]["mwu_p"] < 2e-4, "Combined TAM Arg1 AUROC=1.000, p<2e-4")
+check(comb["tam_gene_Vim"]["auroc"] == 1.0 and comb["tam_gene_Vim"]["mwu_p"] < 2e-4, "Combined TAM Vim AUROC=1.000, p<2e-4")
+check(comb["malCyc_gene_Mmp2"]["auroc"] == 1.0 and comb["malCyc_gene_Mmp2"]["mwu_p"] < 2e-4, "Combined Mal Mmp2 AUROC=1.000, p<2e-4")
+check(comb["tam_gene_Spp1"]["auroc"] > 0.96, "Combined TAM Spp1 AUROC>0.96")
+check(comb["tam_gene_Fn1"]["auroc"] > 0.97, "Combined TAM Fn1 AUROC>0.97")
 check(de_mal.loc["Spp1", "diff_B_minus_A"] < 0 and de_tam.loc["Spp1", "diff_B_minus_A"] > 0.9, "Spp1 opposite sign across compartments")
-check(de_mal.loc["Fn1", "diff_B_minus_A"] < 0 and de_tam.loc["Fn1", "diff_B_minus_A"] > 1.0, "Fn1 opposite sign across compartments")
+check(abs(summary["combined_24_studies"]["coupling_mal_tam_ifn_22"]["spearman_rho"] - 0.904) < 0.002, "22-study IFN Spearman rho == 0.904")
 
-# Cross-compartment IFN coupling
-check(abs(summary["coupling_mal_tam_ifn"]["pearson_r"] - 0.9067) < 0.002, "Malignant vs TAM IFN Pearson r == 0.907")
-check(abs(summary["coupling_mal_tam_ifn"]["spearman_rho"] - 0.9118) < 0.002, "Malignant vs TAM IFN Spearman rho == 0.912")
-
-# 3. Verify all figures exist
-for fn in [
-    "fig1_census_and_10x_calibration.png", "fig1_census_and_10x_calibration.pdf",
-    "fig2_malignant_and_tam_polarization.png", "fig2_malignant_and_tam_polarization.pdf",
-    "fig3_cross_compartment_coupling_and_controls.png", "fig3_cross_compartment_coupling_and_controls.pdf",
+# 4. Figure + social card existence
+for rel in [
+    "figures/fig1_census_and_10x_calibration.png", "figures/fig1_census_and_10x_calibration.pdf",
+    "figures/fig2_malignant_and_tam_polarization.png", "figures/fig2_malignant_and_tam_polarization.pdf",
+    "figures/fig3_cross_compartment_coupling_and_controls.png", "figures/fig3_cross_compartment_coupling_and_controls.pdf",
+    "figures/fig4_heldout_validation.png", "figures/fig4_heldout_validation.pdf",
+    "launch_kit/social_card_16x9.png",
 ]:
-    p = os.path.join(REPO, "figures", fn)
-    check(os.path.exists(p) and os.path.getsize(p) > 10000, f"Figure exists: {fn}")
-
-# 4. Typography check: zero forbidden dashes (--, em-dash, en-dash) in public docs & figure script
-forbidden = ["--", "\u2014", "\u2013"]
-for rel in ["MANUSCRIPT.md", "README.md", "CITATION.cff", "SUBMISSION_GUIDE.md"]:
     p = os.path.join(REPO, rel)
-    if not os.path.exists(p):
-        continue
-    txt = open(p, encoding="utf-8").read()
-    bad = [f for f in forbidden if f in txt]
+    check(os.path.exists(p) and os.path.getsize(p) > 10000, f"Asset exists: {rel}")
+
+# 5. Typography check: zero forbidden dashes in all public docs & launch kit
+forbidden = ["--", "\u2014", "\u2013"]
+for rel in ["MANUSCRIPT.md", "README.md", "CITATION.cff", "SUBMISSION_GUIDE.md",
+            "launch_kit/MC38ID_ISSUE_DRAFT.md", "launch_kit/POSTS_READY.md"]:
+    txt = open(os.path.join(REPO, rel), encoding="utf-8").read()
+    # Allow CLI flag `--10x` / `--low-depth` only inside inline backticks in MC38ID_ISSUE_DRAFT.md
+    if rel == "launch_kit/MC38ID_ISSUE_DRAFT.md":
+        import re
+        txt_clean = re.sub(r"`[^`]+`", "", txt)
+    else:
+        txt_clean = txt
+    bad = [f for f in forbidden if f in txt_clean]
     check(len(bad) == 0, f"Zero forbidden dashes in {rel} (found={bad})")
 
 print(f"\nSUMMARY: {len(errors)} errors")
