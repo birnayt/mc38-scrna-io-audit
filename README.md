@@ -1,5 +1,9 @@
 # MC38 Single-Cell Immunotherapy and TME Lineage Audit (`mc38-scrna-io-audit`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25575724.svg)](https://doi.org/10.5281/zenodo.25575724)
+
+**Archived release:** [Zenodo (10.5281/zenodo.25575724)](https://doi.org/10.5281/zenodo.25575724).
+
 **Independent single-cell immuno-oncology audit of Mouse MC38 tumor lineages (`MC38-A` vs `MC38-B` vs `MC38-C`), extending Anthropic Claude Conjecture #290 and `gustavolac/mc38id` (Costa 2026) across 54 screened 10x scRNA-seq cohorts, 29 frozen out-of-sample validation runs, and 410,616 harmonized single cells across 24 independent GEO studies.**
 
 - **Author:** Lucas Farias Rodrigues (`birnayt`), ORCID [0009-0006-5816-4771](https://orcid.org/0009-0006-5816-4771)
