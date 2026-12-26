@@ -40,6 +40,7 @@ data/
   baseline_17_studies.csv                17 discovery baseline study means
   baseline_23_studies_combined.csv       23 combined baseline study means (discovery + held-out)
   de_study_level_*.csv                   75-gene discovery BH-FDR tables (malignant, TAM, CD8)
+  upstream_mc38id_f2fb1c7_comparison.csv 57-library comparison against upstream gustavolac/mc38id low-depth mode (f2fb1c7)
 figures/
   fig1_census_and_10x_calibration.{png,pdf}
   fig2_malignant_and_tam_polarization.{png,pdf}
@@ -50,16 +51,22 @@ launch_kit/
   MC38ID_ISSUE_DRAFT.md                  Draft issue for gustavolac/mc38id proposing low-depth 10x mode
   POSTS_READY.md                         Verified social post drafts
 scripts/
+  classify_10x_low_depth.py              Standalone frozen low-depth 10x Fisher classifier over mc38id v3 kcount output
   make_figures.py                        Regenerates Figures 1 to 4 and social_card_16x9.png
   verify_numbers.py                      Verifies all v1.1.0 numbers, files, and typography
 MANUSCRIPT.md / MANUSCRIPT.pdf           Full manuscript (v1.1.0)
 ```
+
+## Upstream `mc38id` Low-Depth Mode Update
+
+Following our [feature request (`gustavolac/mc38id#1`)](https://github.com/gustavolac/mc38id/issues/1), Gustavo Costa merged a built-in low-depth mode in upstream [`gustavolac/mc38id`](https://github.com/gustavolac/mc38id) (`commit f2fb1c7`) using stricter thresholds (`p < 1e-6`, `>= 5x` background fold, and `>= 3` private `Bp`/`Mp` sites at `>= 2x` ratio). We benchmarked `f2fb1c7` across all 57 cached non-empty 10x `.counts.tsv` libraries from this audit (`data/upstream_mc38id_f2fb1c7_comparison.csv`): zero discordant lineage calls and `6/6` negative-control specificity (`0/6` MC38 false positives, `2/2` `CT26` recovered). The exact frozen classifier used for `v1.1.0` is provided in [`scripts/classify_10x_low_depth.py`](scripts/classify_10x_low_depth.py).
 
 ## Quick Verification
 
 ```bash
 python3 scripts/verify_numbers.py
 python3 scripts/make_figures.py
+python3 scripts/classify_10x_low_depth.py -h
 ```
 
 ## License and Attribution
